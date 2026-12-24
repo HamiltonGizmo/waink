@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Waink</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Waink">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Bitter;src:url(bitter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Kufi Arabic";src:url(kufi.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{background:#000;padding:12px;text-align:start}.grid b{display:block;font-size:18px;font-weight:600;line-height:1.25}.grid span{font-size:15px;color:var(--m)}.grid div{height:12px;border:2px solid #fff;margin-top:8px}.grid i{display:block;height:100%;background:#fff}.grid .sil{width:72px;height:44px;margin-bottom:6px;display:block}.car .sil{padding:8px 6px}
+#q{width:100%;min-height:52px;border:4px solid #000;background:#fff;color:#000;font:inherit;padding:6px 12px;margin:12px 0;border-radius:0}
+.load{height:28px;background:#000;border:2px solid #fff;padding:3px;margin-top:8px;width:220px}.load i{display:block;height:100%;background:#fff}
+:root{color-scheme:dark;--ink:#fff;--m:#d6d6d6;--bg:#5e5e5e;--n:#000}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:linear-gradient(#73bdf9,#d796f8);color:var(--ink);font:16px/1.45 Bitter,"Noto Kufi Arabic",Georgia,serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible,.f:focus-within{outline:3px solid #73bdf9;outline-offset:2px}h1,h2,p{margin:0}h2{font-size:19px;line-height:1.2}[hidden]{display:none!important}
+#app{position:relative;height:100%;max-width:520px;margin:auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+header{background:#000;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;font-weight:600;font-size:24px}
+header svg{width:40px;height:40px}header span{margin-inline-end:auto}header button{font-size:15px;font-weight:500;border:2px solid #fff;padding:0 12px}
+#view{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.cam{position:relative;flex:1;min-height:270px;background:var(--n);overflow:hidden}
+.cam>img,.cam>video,.cam>svg.sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam>img{object-fit:contain}
+.br{position:absolute;inset:9% 7%;color:#fff;pointer-events:none}.br i{position:absolute;width:38px;height:38px;border:5px solid;border-color:currentColor transparent transparent currentColor;border-radius:10px 0 0 0}
+.br i:nth-child(2){right:0;transform:rotate(90deg)}.br i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}.br i:nth-child(4){bottom:0;transform:rotate(-90deg)}
+.spin{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px}.spin line{animation:b 1.200s linear infinite}@keyframes b{0%{opacity:1}100%{opacity:.12}}
+.tip{position:absolute;left:16px;right:16px;bottom:14px;text-align:center;color:#fff}.tip span{display:inline-block;background:#000d;padding:8px 14px}
+.dock{padding:16px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;background:#000;color:#fff;font-weight:500;padding:8px 12px;cursor:pointer;position:relative;width:100%}
+.btn.p{background:#fff;color:#000;border:5px solid #000;font-size:20px;min-height:64px;grid-column:1/-1;font-weight:600}.btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.fine{font-size:13px;color:var(--m);grid-column:1/-1;text-align:center}
+.shot{width:100%;height:210px;object-fit:cover;display:block;background:var(--n)}
+.name{background:#000;padding:12px 16px 14px;position:sticky;top:0;z-index:2}.name h1{font-size:clamp(30px,9vw,40px);line-height:1.05;font-weight:600}.name p{color:var(--m)}
+section{padding:18px 16px 4px}
+.bar{margin-bottom:22px}.bar p{display:flex;justify-content:space-between;gap:12px;font-size:23px;line-height:1.25;text-transform:uppercase}.bar p b{font-weight:400;font-variant-numeric:tabular-nums;text-align:end}.bar div{height:28px;background:#000;padding:4px;margin-top:5px}.bar i{display:block;height:100%;background:#fff}.bar small{display:block;font-size:15px;color:var(--m);margin-top:4px}
+dl{margin:8px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #8a8a8a}dt{color:var(--m);flex:none}dd{margin:0;text-align:end;font-weight:500}
+.car{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:10px 0;border-bottom:1px solid #8a8a8a}.car img,.car .ph{width:84px;height:60px;object-fit:cover;flex:none;background:var(--n)}.car b,.car small{display:block}.car small{font-size:14px;color:var(--m)}
+#splash{position:absolute;inset:0;z-index:9;background:linear-gradient(#73bdf9,#d796f8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .3s,visibility .3s}#splash svg{width:52%;max-width:210px}#splash p{font-size:46px;font-weight:600;line-height:1.05;color:#000}#splash.off{opacity:0;visibility:hidden}
+@media(min-width:560px){body{display:grid;place-items:center}#app{width:410px;height:min(860px,calc(100% - 32px));border-radius:44px;border:10px solid var(--n);box-shadow:16px 20px 0 #6d4fa055}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"><header id="head"></header><div id="view" aria-live="polite"></div>
+<div id="splash"><svg viewBox="0 0 100 104" aria-hidden="true"><g stroke="#fff"><line x1="50" y1="7" x2="50" y2="36" stroke-width="8" style="animation-delay:-1.20s"/><line x1="84" y1="17" x2="67.4" y2="40.5" stroke-width="8" style="animation-delay:-1.05s"/><line x1="97" y1="52" x2="73.5" y2="52" stroke-width="5" style="animation-delay:-0.90s"/><line x1="84" y1="87" x2="67.4" y2="63.5" stroke-width="8" style="animation-delay:-0.75s"/><line x1="50" y1="97" x2="50" y2="68" stroke-width="8" style="animation-delay:-0.60s"/><line x1="16" y1="87" x2="32.6" y2="63.5" stroke-width="8" style="animation-delay:-0.45s"/><line x1="3" y1="52" x2="26.5" y2="52" stroke-width="5" style="animation-delay:-0.30s"/><line x1="16" y1="17" x2="32.6" y2="40.5" stroke-width="8" style="animation-delay:-0.15s"/></g></svg><p>Waink</p></div></main>
+<script>{
+const $=i=>document.getElementById(i),KEY='waink1',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const rays=document.querySelector('#splash g').innerHTML,logo='<svg viewBox="0 0 100 104" aria-hidden="true"><defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#73bdf9"/><stop offset="1" stop-color="#d796f8"/></linearGradient></defs><rect width="100" height="104" rx="14" fill="url(#lg)"/><g stroke="#fff">'+rays+'</g></svg>';
+const TOTAL=89465301;
+const L={
+garage:["Garage", "المرآب"],
+scanb:["Scan", "مسح"],
+tip:["Fit the whole car in the frame", "ضع السيارة كاملة داخل الإطار"],
+snap:["Scan this car", "امسح هذه السيارة"],
+off:["Close camera", "إغلاق الكاميرا"],
+take:["Take a photo", "التقط صورة"],
+live:["Live camera", "كاميرا مباشرة"],
+pick:["Choose photo", "اختر صورة"],
+ex:["See an example", "شاهد مثالاً"],
+fine:["Recognition runs on your phone. Photos stay on it. Specs are estimates.", "يتم التعرف على هاتفك، وتبقى الصور فيه. المواصفات تقديرية."],
+busy:["Identifying the car", "جارٍ التعرف على السيارة"],
+cancel:["Cancel", "إلغاء"],
+yours:["Your photo", "صورتك"],
+shot:["Scanned car", "السيارة الممسوحة"],
+example:["Example", "مثال"],
+high:["Strong match", "تطابق قوي"],
+medium:["Likely match", "تطابق مرجّح"],
+low:["Best guess", "أفضل تخمين"],
+match:["Match", "تطابق"],
+speed:["Speed", "السرعة"],
+acc:["Acceleration", "التسارع"],
+accu:["Accuracy", "الدقة"],
+cost:["Average cost", "متوسط السعر"],
+power:["Power", "القوة"],
+brake:["Braking", "الكبح"],
+hand:["Handling", "التحكم"],
+rel:["Reliability", "الاعتمادية"],
+eco:["Fuel saving", "توفير الوقود"],
+sure:["How sure the scan is", "مدى تأكد المسح من النتيجة"],
+full:["Fuller means more expensive", "كلما امتلأ الشريط زاد السعر"],
+top:["Top speed", "السرعة القصوى"],
+to100:["0 to 100 km/h", "من 0 إلى 100 كم/س"],
+kmh:["km/h", "كم/س"],
+mph:["mph", "ميل/س"],
+sec:["s", "ث"],
+hp:["hp", "حصان"],
+l100:["L per 100 km", "لتر لكل 100 كم"],
+aed:["AED", "درهم"],
+nm:["Nm", "نيوتن متر"],
+kg:["kg", "كجم"],
+show:["Show", "اعرض"],
+specs:["Full specs", "المواصفات الكاملة"],
+car:["Car", "السيارة"],
+years:["Years", "سنوات الطراز"],
+engine:["Engine", "المحرك"],
+fuel:["Fuel", "الوقود"],
+torque:["Torque", "العزم"],
+drive:["Drive", "نظام الدفع"],
+gear:["Gearbox", "ناقل الحركة"],
+weight:["Weight", "الوزن"],
+seats:["Seats", "المقاعد"],
+body:["Body", "الهيكل"],
+pnew:["Price new", "السعر جديدة"],
+pused:["Price used", "السعر مستعملة"],
+fact:["Did you know", "هل تعلم"],
+also:["Could also be", "قد تكون أيضاً"],
+again:["Scan another car", "امسح سيارة أخرى"],
+del:["Remove from garage", "إزالة من المرآب"],
+del2:["Tap again to remove", "اضغط مرة أخرى للإزالة"],
+est:["Estimates for the typical version. Exact figures depend on trim, year and tuning.", "تقديرات للنسخة الشائعة. تختلف الأرقام حسب الفئة والسنة والتعديلات."],
+yg:["Your garage", "مرآبك"],
+none:["No cars yet. Every car you scan is kept here.", "لا توجد سيارات بعد. كل سيارة تمسحها تُحفظ هنا."],
+scana:["Scan a car", "امسح سيارة"],
+e_open:["Could not load the scanner. Check your internet and try again.", "تعذر تحميل الماسح. تحقق من الإنترنت وحاول مرة أخرى."],
+load:["Setting up the scanner. This happens once.","جارٍ تجهيز الماسح. يحدث هذا مرة واحدة فقط."],
+wrong:["Wrong car? Pick it","سيارة خاطئة؟ اخترها"],
+find:["Search by make or model","ابحث بالشركة أو الطراز"],
+pickt:["Pick the car","اختر السيارة"],
+back:["Back","رجوع"],
+col:["Collection","المجموعة"],
+colh:["Scan a car to collect it. Tap any car to see its specs.","امسح سيارة لتضيفها إلى مجموعتك. اضغط على أي سيارة لعرض مواصفاتها."],
+got:["Collected","تم جمعها"],
+of:["of","من"],
+browse:["From the collection","من المجموعة"],
+all:["All cars","كل السيارات"],
+picked:["You picked this car","أنت اخترت هذه السيارة"],
+e_none:["No car found. Try a clearer photo of the front or side.", "لم يتم العثور على سيارة. جرّب صورة أوضح للأمام أو الجانب."],
+e_fail:["The scan did not finish. Please try again.", "لم يكتمل المسح. حاول مرة أخرى."],
+e_photo:["That photo could not be opened. Try another one.", "تعذر فتح الصورة. جرّب صورة أخرى."],
+e_cam:["Live camera is not available here. Take a photo instead.", "الكاميرا المباشرة غير متاحة هنا. التقط صورة بدلاً من ذلك."]};
+let lang='en';try{lang=localStorage.getItem('waink-lang')=='ar'?'ar':'en'}catch{}
+const t=k=>L[k][lang=='ar'?1:0],tx=(c,k)=>lang=='ar'&&c.ar?.[k]||c[k],nm=c=>`${tx(c,'make')??''} ${tx(c,'model')??''}`.trim();
+let G=[];try{G=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+let view='scan',cur=null,photo='',msg='',stream=null,camNo=!navigator.mediaDevices?.getUserMedia,mph=false,sure=false,run=0,DB=null,q='',prog=0,wk=null,waiting=null;
+const BODY={S:['Sedan','سيدان'],H:['Hatchback','هاتشباك'],U:['SUV','دفع رباعي (SUV)'],P:['Pickup','بيك أب'],C:['Coupe','كوبيه'],X:['Sports car','سيارة رياضية'],V:['Convertible','مكشوفة'],M:['Van','فان'],W:['Wagon','ستيشن']},DRV={A:['All-wheel or 4x4','دفع رباعي'],R:['Rear-wheel drive','دفع خلفي'],F:['Front-wheel drive','دفع أمامي']};
+const eng=(e,a)=>{const[k,v]=e.split(' ');if(k=='EV')return a?'كهربائي':'Electric';const m=v.match(/([\d.]+)([A-Z]*)/),t=m[2],n=k.slice(1);return a?(k=='R2'?'روتاري':k[0]=='I'||k[0]=='H'||k[0]=='F'?n+' أسطوانات':k)+' '+m[1]+' لتر'+(t.includes('T')?' تيربو':'')+(t.includes('S')?' سوبرتشارج':''):m[1]+' L '+(k=='R2'?'rotary':k[0]=='I'?'inline-'+n:k[0]=='H'||k[0]=='F'?'flat-'+n:k)+(t.includes('T')?' turbo':'')+(t.includes('S')?' supercharged':'')};
+const fuel=(e,a)=>/^EV/.test(e)?(a?'كهرباء':'Electric'):/D$/.test(e)?(a?'ديزل':'Diesel'):/H$/.test(e)?(a?'بنزين هجين':'Petrol hybrid'):a?'بنزين':'Petrol';
+const gear=(g,a)=>g=='CVT'?'CVT':g=='1A'?(a?'سرعة واحدة':'Single speed'):g.slice(0,-1)+({A:a?' سرعات أوتوماتيك':'-speed automatic',D:a?' سرعات قابض مزدوج':'-speed dual-clutch',M:a?' سرعات عادي':'-speed manual'})[g.slice(-1)];
+const car=(i,p,alt=[])=>{const c=DB.cars[i],y=c[3].split('-'),side=a=>({make:a?DB.makes[c[0]]:c[0],model:c[a?2:1],years:y.join(a?' إلى ':' to '),body:BODY[c[4]][+a],engine:eng(c[5],a),fuel:fuel(c[5],a),drivetrain:DRV[c[10]][+a],gearbox:gear(c[11],a)});
+return{...side(false),ar:side(true),i,confidence:p>=.9?'high':p>=.6?'medium':'low',accuracy_pct:Math.min(99,Math.round(p*100)),power_hp:+c[6],torque_nm:+c[7],top_speed_kmh:+c[8],zero_to_100_s:+c[9],weight_kg:+c[12],seats:+c[13],braking:+c[14],handling:+c[15],reliability:+c[16],avg_price_aed:c[17]*1000,economy_l_100km:+c[18]||null,alternatives:alt}};
+let dbp=null;const db=()=>dbp??=fetch('cars.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>DB=j).catch(e=>{dbp=null;throw e});
+const boot=()=>{if(wk)return;wk=new Worker('worker.js');wk.onmessage=({data:d})=>{if('prog'in d){prog=d.prog;const b=document.querySelector('.load i');if(b)b.style.width=prog*100+'%';if(prog>=1&&view=='busy')draw()}else if(waiting){const w=waiting;waiting=null;d.err?w[1](d.err):w[0](d.p)}};wk.onerror=()=>{const w=waiting;waiting=null;wk=null;prog=0;w?.[1]('worker')}};
+const save=()=>{while(G.length){try{localStorage.setItem(KEY,JSON.stringify(G));return}catch{if(G.length<2)return;G.pop()}}try{localStorage.setItem(KEY,'[]')}catch{}};
+const num=(v,a,b)=>{v=parseFloat(v);return v>=a&&v<=b?v:null};
+const stop=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null};
+const garage=`<svg class="sc" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#2b2a33" d="M0 0h400v420H0z"/><path fill="#3a3844" d="M0 0h60v290H0zM340 0h60v290h-60zM170 0h60v250h-60z"/><path fill="#d9e9ff" d="M75 38h80v9H75zM245 38h80v9h-80z"/><path fill="#1f1e25" d="M0 285h400v135H0z"/><path fill="#e8dfd8" d="M40 300l-40 90V420h8l46-120zM360 300l40 90v30h-8l-46-120z"/><ellipse cx="200" cy="336" rx="140" ry="16" fill="#111014"/><path fill="#6f66c4" d="M76 322v-68l18-20 32-62q6-10 18-10h112q12 0 18 10l32 62 18 20v68q0 10-10 10h-26q-10 0-10-10v-12H122v12q0 10-10 10H86q-10 0-10-10z"/><path fill="#9f9cf5" d="M76 254l18-20h212l18 20v32H76z"/><path fill="#8fb4c4" d="M118 228l22-46q3-6 10-6h100q7 0 10 6l22 46z"/><path fill="#c6dde6" d="M150 176h34l-26 52h-40l22-46q3-6 10-6z"/><path fill="#fff3d6" d="M88 252h46l-8 18H90zM312 252h-46l8 18h36z"/><path fill="#1c1512" d="M146 256h108l-8 20h-92zM120 294h160v10H120z"/></svg>`;
+const list=()=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean);return DB.cars.map((c,i)=>[c,i]).filter(([c])=>{const h=(c[0]+' '+c[1]+' '+DB.makes[c[0]]+' '+c[2]).toLowerCase();return w.every(k=>h.includes(k))}).map(([c,i])=>`<button class="car" data-do="set" data-v="${i}"><b dir="auto">${esc(nm(car(i,0)))}</b></button>`).join('')};
+const EXO=['Ferrari','Lamborghini','McLaren','Bugatti','Pagani','Koenigsegg'],SUP=['R8','SLS AMG','911 GT3','GT'],SPO=['Civic Type R','Lancer Evolution X','WRX STI','M3 / M4 G80','M3 / M4 F80','M5 F90','RS7','RS6 Avant','Golf GTI','Golf R','Stinger','MX-5 Miata','718 Boxster','Z4'],LUX=['Rolls-Royce','Bentley'],LX=['S-Class W223','S-Class W222','7 Series','A8','LS 500','G80','LX 600','G 63 AMG','GLS','X7','Range Rover (L460)','Range Rover (L405)','Escalade','Navigator','Taycan','Panamera'],CLA=['Supra Mk4','Skyline GT-R R34','RX-7','350Z','M3 E92','H1','Eclipse','G-Class (older)','Patrol Super Safari Y61'];
+const sup=c=>EXO.includes(c[0])&&'XCV'.includes(c[4])||SUP.includes(c[1]);
+const CATS=[['sup',['Supercars','سيارات خارقة'],sup],['spo',['Sports cars','سيارات رياضية'],c=>!sup(c)&&(c[4]=='X'||c[4]=='C'&&!LUX.includes(c[0])||SPO.includes(c[1]))],['suv',['SUVs','دفع رباعي (SUV)'],c=>c[4]=='U'],['lux',['Luxury','سيارات فاخرة'],c=>LUX.includes(c[0])||LX.includes(c[1])],['sed',['Sedans','سيدان'],c=>c[4]=='S'||c[4]=='W'],['pic',['Pickups','بيك أب'],c=>c[4]=='P'],['ele',['Electric','كهربائية'],c=>/^EV/.test(c[5])],['con',['Convertibles','مكشوفة'],c=>c[4]=='V'],['hat',['Hatchbacks','هاتشباك'],c=>c[4]=='H'],['van',['Vans','فانات'],c=>c[4]=='M'],['cla',['Legends','سيارات أسطورية'],c=>CLA.includes(c[1])],['all',null,()=>true]];
+const cname=k=>k[1]?k[1][+(lang=='ar')]:t('all'),had=()=>new Map(G.map(g=>[g.i,g]).reverse());
+const SH={U:'M4 30V19q0-3 3-3l9-1 7-9q1-1 3-1h26q3 0 4 2l5 9q7 1 7 5v9z',S:'M3 30v-7q0-3 4-4l12-2 11-8q2-1 5-1h13q3 0 5 2l7 7q9 1 9 5v8z',X:'M2 30v-5q0-3 4-4l15-3 11-6q3-2 8-2 7 0 13 8l12 3q5 1 5 4v5z',P:'M3 30V18h30V8q0-2 2-2h11q3 0 4 2l6 9 9 2q5 1 5 4v7z',M:'M4 30V8q0-4 4-4h38q3 0 5 3l8 11q9 1 9 5v7z'};
+const sil=b=>`<svg class="ph sil" viewBox="0 0 72 44" aria-hidden="true"><g fill="#8a8a8a"><path d="${SH[{C:'X',V:'X',H:'U',W:'S'}[b]||b]}"/><circle cx="17" cy="31" r="6.500" stroke="#000" stroke-width="3"/><circle cx="55" cy="31" r="6.500" stroke="#000" stroke-width="3"/></g></svg>`;
+let cat='sup';
+const V={
+scan:()=>`<div class="cam">${stream?'<video id="vid" playsinline muted autoplay></video>':garage}<div class="br"><i></i><i></i><i></i><i></i></div>${msg?`<div class="tip"><span role="alert">${t(msg)}</span></div>`:'<div class="tip"><span>'+t('tip')+'</span></div>'}</div><div class="dock">${stream?'<button class="btn p" data-do="snap">'+t('snap')+'</button><button class="btn" data-do="off">'+t('off')+'</button>':`<label class="btn p f">${t('take')}<input type="file" id="take" accept="image/*" capture="environment"></label>${camNo?'':'<button class="btn" data-do="live">'+t('live')+'</button>'}`}<label class="btn f"${camNo&&!stream?' style="grid-column:1/-1"':''}>${t('pick')}<input type="file" id="pick" accept="image/*"></label><button class="btn" data-do="col">${t('col')}</button><button class="btn" data-do="ex">${t('ex')}</button><p class="fine">${t('fine')}</p></div>`,
+busy:()=>`<div class="cam"><img src="${photo}" alt="${t('yours')}"><div class="br"><i></i><i></i><i></i><i></i></div><svg class="spin" viewBox="0 0 100 104" aria-hidden="true"><g stroke="#fff">${rays}</g></svg><div class="tip"><span>${prog<1?t('load')+`<div class="load" style="margin-inline:auto;margin-top:8px"><i style="width:${prog*100}%"></i></div>`:t('busy')}</span></div></div><div class="dock"><button class="btn p" data-do="cancel">${t('cancel')}</button></div>`,
+car:()=>{const c=cur,sp=num(c.top_speed_kmh,20,600),ac=num(c.zero_to_100_s,1,60),hp=num(c.power_hp,1,3000),br=num(c.braking,0,100),ha=num(c.handling,0,100);
+const acu=num(c.accuracy_pct,0,100)??({high:90,medium:70,low:40}[c.confidence]??null),cost=num(c.avg_price_aed,1000,1e8),rel=num(c.reliability,0,100),eco=num(c.economy_l_100km,1,60);
+const n1=x=>`<bdi>${x}</bdi>`,bars=[['speed',sp&&sp/35,sp&&t('top')+': '+n1((mph?Math.round(sp/1.609):sp)+' '+t(mph?'mph':'kmh'))],['acc',ac&&(14-ac)/1.2,ac&&t('to100')+': '+n1(ac+' '+t('sec'))],['accu',acu!=null&&!c.picked&&!c.browse?acu/10:null,t('sure')],['cost',cost&&Math.log10(cost/1e4)*4,t('full'),n1(lang=='ar'?(cost||0).toLocaleString('en-US')+' '+t('aed'):t('aed')+' '+(cost||0).toLocaleString('en-US'))],['power',hp&&hp/80,hp&&n1(hp+' '+t('hp'))],['brake',br!=null?br/10:null],['hand',ha!=null?ha/10:null],['rel',rel!=null?rel/10:null],['eco',eco&&(20-eco)/1.6,eco&&n1(eco+' '+t('l100'))]].filter(b=>b[1]!=null).map(b=>[t(b[0]),Math.max(.3,Math.min(10,b[1])),b[2],b[3]]);
+const rows=[['car',nm(c)],['years',tx(c,'years')],['engine',tx(c,'engine')],['fuel',tx(c,'fuel')],['power',hp&&hp+' '+t('hp')],['torque',num(c.torque_nm,1,5000)&&c.torque_nm+' '+t('nm')],['drive',tx(c,'drivetrain')],['gear',tx(c,'gearbox')],['weight',num(c.weight_kg,200,9000)&&Number(c.weight_kg).toLocaleString('en-US')+' '+t('kg')],['seats',c.seats],['body',tx(c,'body')],['pnew',tx(c,'price_new_aed')],['pused',tx(c,'price_used_aed')]].filter(r=>r[1]).map(r=>[t(r[0]),r[1]]);
+return`${c.img?`<img class="shot" src="${esc(c.img)}" alt="${t('shot')}">`:''}<div class="name"><p>${t(c.ex?'example':c.browse?'browse':c.picked?'picked':['high','medium','low'].includes(c.confidence)?c.confidence:'match')}</p><h1 dir="auto">${esc(nm(c))}</h1><p>${esc(tx(c,'years'))}</p></div>
+<section>${bars.map(b=>`<div class="bar"><p><span>${b[0]}</span><b>${b[3]||b[1].toFixed(1)}</b></p><div><i style="width:${b[1]*10}%"></i></div>${b[2]?`<small>${b[2]}</small>`:''}</div>`).join('')}<button data-do="unit" style="text-decoration:underline;padding:0">${t('show')} ${t(mph?'kmh':'mph')}</button></section>
+<section><h2>${t('specs')}</h2><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd dir="auto">${esc(r[1])}</dd></div>`).join('')}</dl></section>
+${tx(c,'fact')?`<section><h2>${t('fact')}</h2><p style="margin-top:6px">${esc(tx(c,'fact'))}</p></section>`:''}${c.ex||c.browse?'':`<section>${c.alternatives?.length?`<h2>${t('also')}</h2>${c.alternatives.map(i=>`<button class="car" data-do="set" data-v="${i}"><b dir="auto">${esc(nm(car(i,0)))}</b></button>`).join('')}`:''}<button class="btn" style="margin-top:12px" data-do="pick">${t('wrong')}</button></section>`}
+<div class="dock"><button class="btn p" data-do="${c.from?'cat':'scan'}" data-v="${cat}">${t(c.from?'back':'again')}</button>${c.ex||c.browse?'':`<button class="btn" style="grid-column:1/-1" data-do="del">${t(sure?'del2':'del')}</button>`}<p class="fine">${t('est')}</p></div>`},
+col:()=>{const h=had(),n=DB.cars.length,k=DB.cars.filter((_,i)=>h.has(i)).length;return`<section style="flex:1"><h1 style="font-size:32px;line-height:1.05">${t('col')}</h1><p style="margin:8px 0 14px">${t('colh')}</p><div class="grid">${CATS.map(k=>{const a=DB.cars.map((c,i)=>i).filter(i=>k[2](DB.cars[i])),g=a.filter(i=>h.has(i)).length;return`<button data-do="cat" data-v="${k[0]}">${sil({sup:'X',spo:'X',suv:'U',lux:'S',sed:'S',pic:'P',ele:'S',con:'X',hat:'U',van:'M',cla:'X',all:'S'}[k[0]])}<b>${cname(k)}</b><span>${g} ${t('of')} ${a.length}</span><div><i style="width:${g/a.length*100}%"></i></div></button>`}).join('')}</div></section><div class="dock"><button class="btn p" data-do="scan">${t('scana')}</button></div>`},
+cat:()=>{const h=had(),k=CATS.find(k=>k[0]==cat),a=DB.cars.map((c,i)=>i).filter(i=>k[2](DB.cars[i])).sort((x,y)=>h.has(y)-h.has(x));return`<section style="flex:1"><h1 style="font-size:32px;line-height:1.05">${cname(k)}</h1><p style="margin:6px 0 8px">${a.filter(i=>h.has(i)).length} ${t('of')} ${a.length}</p>${a.map(i=>{const g=h.get(i),c=car(i,1);return`<button class="car" data-do="see" data-v="${i}">${g?.img?`<img src="${esc(g.img)}" alt="">`:sil(DB.cars[i][4])}<span><b dir="auto">${esc(nm(c))}</b><small>${g?t('got')+(lang=='ar'?'، ':', '):''}<bdi>${c.top_speed_kmh} ${t('kmh')}</bdi></small></span></button>`}).join('')}</section><div class="dock"><button class="btn p" data-do="col">${t('back')}</button></div>`},
+pick:()=>`<section style="flex:1"><h1 style="font-size:32px;line-height:1.05">${t('pickt')}</h1><input id="q" type="search" autocomplete="off" aria-label="${t('find')}" placeholder="${t('find')}" value="${esc(q)}"><div id="list">${list()}</div></section><div class="dock"><button class="btn p" data-do="back">${t('back')}</button></div>`,
+garage:()=>`<section style="flex:1"><h1 style="font-size:32px;line-height:1.05">${t('yg')}</h1>${G.map(c=>`<button class="car" data-do="open" data-v="${esc(c.id)}">${c.img?`<img src="${esc(c.img)}" alt="">`:'<span class="ph"></span>'}<span><b dir="auto">${esc(nm(c))}</b><small>${[num(c.top_speed_kmh,20,600)&&num(c.top_speed_kmh,20,600)+' '+t('kmh'),num(c.zero_to_100_s,1,60)&&num(c.zero_to_100_s,1,60)+' '+t('sec')].filter(Boolean).map(x=>`<bdi>${x}</bdi>`).join(lang=='ar'?'، ':', ')}</small></span></button>`).join('')||`<p style="margin-top:10px">${t('none')}</p>`}</section><div class="dock"><button class="btn p" data-do="scan">${t('scana')}</button></div>`};
+const draw=()=>{$('app').lang=lang;$('app').dir=lang=='ar'?'rtl':'ltr';$('head').innerHTML=logo+'<span>Waink</span>'+`<button data-do="lang" lang="${lang=='ar'?'en':'ar'}">${lang=='ar'?'English':'العربية'}</button>`+(view=='busy'?'':`<button data-do="${view=='scan'?'garage':'scan'}">${view=='scan'?t('garage')+(G.length?' '+G.length:''):t('scanb')}</button>`);$('view').innerHTML=V[view]();if(stream&&view=='scan')$('vid').srcObject=stream};
+const go=v=>{if(v!='scan')stop();view=v;sure=false;draw();$('view').scrollTop=0};
+const fail=m=>{msg=m;go('scan')};
+const shrink=(src,w,h,max,q)=>{const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+const sq=(src,w,h,pad)=>{const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});let s=pad?Math.max(w,h):Math.min(w,h),n=s,im=src,W=w,H=h;
+ while(Math.min(W,H)>448){const a=document.createElement('canvas');a.width=Math.round(W/2);a.height=Math.round(H/2);a.getContext('2d').drawImage(im,0,0,a.width,a.height);im=a;W=a.width;H=a.height}
+ s=pad?Math.max(W,H):Math.min(W,H);c.width=c.height=224;g.fillStyle='rgb(124,117,104)';g.fillRect(0,0,224,224);g.imageSmoothingQuality='high';const k=224/s;g.drawImage(im,(224-W*k)/2,(224-H*k)/2,W*k,H*k);
+ const d=g.getImageData(0,0,224,224).data,f=new Float32Array(150528),M=[.48145466,.4578275,.40821073],D=[.26862954,.26130258,.27577711];for(let i=0;i<50176;i++)for(let j=0;j<3;j++)f[j*50176+i]=(d[i*4+j]/255-M[j])/D[j];return f};
+const scan=async(src,w,h)=>{const me=++run;msg='';photo=shrink(src,w,h,1280,.85);const thumb=shrink(src,w,h,480,.7),a=sq(src,w,h,false),b=sq(src,w,h,true);go('busy');
+ try{await db();boot();if(waiting){waiting[1]('old')}const p=await new Promise((y,n)=>{waiting=[y,n];wk.postMessage({a,b,id:me})});if(me!=run)return;
+ const n=DB.n,o=[...p.keys()].sort((x,y)=>p[y]-p[x]);if(o[0]>=n)return fail('e_none');
+ const top=o.filter(i=>i<n).slice(0,4);cur={...car(top[0],p[top[0]],top.slice(1).filter(i=>p[i]>.01||p[top[0]]<.9)),id:String(Date.now()),img:thumb};G.unshift(cur);G.length=Math.min(G.length,40);save();go('car')}
+ catch(e){if(me!=run)return;fail(e=='run'?'e_fail':'e_open')}};
+const file=f=>{if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{scan(i,i.naturalWidth,i.naturalHeight);URL.revokeObjectURL(u)};i.onerror=()=>{URL.revokeObjectURL(u);fail('e_photo')};i.src=u};
+const D={col:()=>db().then(()=>go('col')).catch(()=>fail('e_open')),cat:v=>{cat=v;go('cat')},see:v=>{const g=had().get(+v);cur=g?{...g,from:1}:{...car(+v,1),browse:true,from:1};go('car')},lang:()=>{lang=lang=='ar'?'en':'ar';try{localStorage.setItem('waink-lang',lang)}catch{}const y=$('view').scrollTop;draw();$('view').scrollTop=y},scan:()=>{msg='';go('scan')},garage:()=>go('garage'),ex:()=>{db().then(()=>{cur={...car(DB.cars.findIndex(c=>c[1]=='GR Supra'),1),ex:true};go('car')}).catch(()=>fail('e_open'))},open:v=>{cur=G.find(c=>c.id==v);if(cur)go('car')},unit:()=>{mph=!mph;const y=$('view').scrollTop;draw();$('view').scrollTop=y},
+cancel:()=>{run++;waiting=null;go('scan')},pick:()=>{q='';db().then(()=>go('pick'))},back:()=>go('car'),set:v=>{const o=cur,k=+v;cur={...car(k,1,[]),picked:true,id:o.id,img:o.img};const g=G.findIndex(c=>c.id==o.id);if(g>=0)G[g]=cur;save();go('car')},off:()=>{stop();draw()},
+del:()=>{if(!sure){sure=true;const y=$('view').scrollTop;draw();$('view').scrollTop=y;return}G=G.filter(c=>c.id!=cur.id);save();go('garage')},
+live:async()=>{try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920}}});if(view!='scan'){s.getTracks().forEach(t=>t.stop());return}stream=s;msg=''}catch{camNo=true;msg='e_cam'}if(view=='scan')draw()},
+snap:()=>{const v=$('vid');if(v.videoWidth)scan(v,v.videoWidth,v.videoHeight)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)D[b.dataset.do](b.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('list').innerHTML=list()}});
+document.addEventListener('change',e=>{if(e.target.type=='file')file(e.target.files[0])});
+addEventListener('pagehide',stop);
+draw();setTimeout(()=>$('splash').classList.add('off'),2000);db().catch(()=>{});boot();
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}</script></body></html>
